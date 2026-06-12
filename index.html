@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREFAWM - Proyecto VIANTO 1331</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- CONFIGURACIÓN GLOBAL Y RESET --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic */
+        }
+
+        :root {
+            --bg-dark: #0f172a;        /* Azul pizarra oscuro principal */
+            --sidebar-bg: #1e293b;     /* Fondo del menú lateral */
+            --accent-gold: #f59e0b;    /* Dorado de ingeniería / construcción */
+            --text-light: #f8fafc;     /* Texto claro */
+            --text-muted: #94a3b8;     /* Texto secundario */
+            --card-bg: rgba(30, 41, 59, 0.7); /* Fondo de tarjetas traslúcido */
+            --border-color: #334155;   /* Bordes sutiles */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .sidebar-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- PANTALLA DE BIENVENIDA (DIAPOSITIVA 1) --- */
+        .hero-section {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Imagen de fondo representativa de arquitectura estructural */
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1541535650810-10d26f5c2ab3?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            letter-spacing: -1px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-title span {
+            color: var(--accent-gold);
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6);
+            background-color: #fbbf24;
+        }
+
+        /* --- INTERFAZ PRINCIPAL (MENÚ + CONTENIDO) --- */
+        .app-container {
+            display: flex;
+            width: 100vw;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Menú Lateral Congelado / Fijo (Sidebar) */
+        .sidebar {
+            width: 320px;
+            height: 100vh;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            position: sticky;
+            top: 0; /* Se queda clavado al llegar arriba */
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-logo-placeholder {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-gold), #fbbf24);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .sidebar-brand {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .sidebar-brand small {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 3px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+            margin-top: 20px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 18px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-menu a i {
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Clase activa para cuando estás parado en esa sección */
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            color: var(--text-light);
+            background-color: rgba(245, 158, 11, 0.15);
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 14px;
+        }
+
+        .sidebar-footer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        /* Área de Contenido de la Derecha */
+        .content-stream {
+            flex-grow: 1;
+            width: calc(100vw - 320px);
+            background-color: var(--bg-dark);
+        }
+
+        /* Secciones de Contenido General (Simulando diapositivas continuas) */
+        .content-section {
+            min-height: 100vh;
+            padding: 80px 60px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-tag {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-light);
+        }
+
+        /* --- RETÍCULAS Y DISEÑO DE TARJETAS --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- TABLAS ESTILIZADAS --- */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: rgba(30, 41, 59, 0.9);
+            color: var(--accent-gold);
+            font-weight: 600;
+            padding: 16px 20px;
+            border-bottom: 2px solid var(--border-color);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        tr:hover td {
+            background-color: rgba(245, 158, 11, 0.05);
+        }
+
+        /* --- GRÁFICOS INTERACTIVOS CSS --- */
+        .chart-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .chart-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .chart-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chart-label span:last-child {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .chart-bar-track {
+            width: 100%;
+            height: 24px;
+            background-color: var(--sidebar-bg);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-gold), #fbbf24);
+            border-radius: 5px;
+        }
+
+        /* --- RESPONSIVIDAD PARA DISPOSITIVOS MÓVILES --- */
+        @media (max-width: 1024px) {
+            .app-container { flex-direction: column; }
+            .sidebar { width: 100vw; height: auto; position: relative; }
+            .content-stream { width: 100vw; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section" id="portada">
+        <h1 class="hero-title">PREF<span>AWM</span></h1>
+        <p class="hero-subtitle">Prefabricados Wilfrido Massieu</p>
+        <a href="#introduccion" class="hero-btn">
+            Explorar Proyecto <i class="fa-solid fa-arrow-down"></i>
+        </a>
+    </section>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo-placeholder">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+                    <h2 class="sidebar-brand">
+                        PREFAWM
+                        <small>Proyecto Vianto 1331</small>
+                    </h2>
+                </div>
+                
+                <nav>
+                    <ul class="sidebar-menu">
+                        <li><a href="#introduccion" class="menu-link"><i class="fa-solid fa-circle-info"></i> Introducción</a></li>
+                        <li><a href="#p1-terracerias" class="menu-link"><i class="fa-solid fa-trowel-bricks"></i> P1: Terracerías</a></li>
+                        <li><a href="#p2-infraestructura" class="menu-link"><i class="fa-solid fa-layer-group"></i> P2: Infraestructura</a></li>
+                        <li><a href="#p3-superestructura" class="menu-link"><i class="fa-solid fa-cubes"></i> P3: Superestructura</a></li>
+                        <li><a href="#analisis-costos" class="menu-link"><i class="fa-solid fa-calculator"></i> Costos Horarios</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>© 2026 PREFAWM S.A.</p>
+                <p>Ing. Edwin Alain B. N.</p>
+            </div>
+        </aside>
+
+        <main class="content-stream">
+
+            <section id="introduccion" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Presentación Corporativa</span>
+                    <h2 class="section-title">Ingeniería en Prefabricados</h2>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                        <h3>Visión General</h3>
+                        <p>PREFAWM es una empresa constructora e industrializadora especializada en elementos estructurales prefabricados de concreto de alta resistencia, diseñada para optimizar los procesos de montaje en desarrollos de gran escala.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-city"></i></div>
+                        <h3>Complejo Residencial VIANTO 1331</h3>
+                        <p>El proyecto insignia contempla la reactivación y reestructuración del rascacielos residencial de 42 niveles diseñado originalmente por Sordo Madaleno en Guadalajara, Jalisco, adaptando sistemas de losas y trabes prefabricadas eficientes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="p1-terracerias" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Fase 01 de Obra</span>
+                    <h2 class="section-title">Práctica 1: Terracerías y Volúmenes</h2>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>Para la preparación del terreno base de 100 m² (10m x 10m), se calculó la remoción de capa vegetal y la excavación mecánica profunda considerando un factor de abundamiento de material del 25% (1.25).</p>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Concepto</th>
+                                        <th>Fórmula / Dimensión</th>
+                                        <th>Resultado Neto</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Área del Terreno</td>
+                                        <td>10.00 m × 10.00 m</td>
+                                        <td>100.00 m²</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Profundidad Media</td>
+                                        <td>0.50 m</td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Volumen en Banco</td>
+                                        <td>Área × Profundidad</td>
+                                        <td>50.00 m³</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Volumen Abundado</td>
+                                        <td>V_banco × 1.25</td>
+                                        <td>62.50 m³</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Logística de Acarreo (10 KM)</h3>
+                        <p>El retiro del material suelto se organizó mediante camiones de volteo (tipo Tándem de 7 m³), calculando el costo del primer kilómetro y los kilómetros subsecuentes para el tiro de escombro autorizado.</p>
+                        <br>
+                        <p><strong>Costo de Operación Estimado de Práctica 1:</strong> $39,900.00 MXN que incluye maquinaria de excavación, carga y fletes de traslado de material suelto.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="p2-infraestructura" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Fase 02 de Obra</span>
+                    <h2 class="section-title">Práctica 2: Maquinaria de Infraestructura</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-truck-pickup"></i></div>
+                        <h3>Maquinaria Pesada</h3>
+                        <p>Uso coordinado de excavadoras de orugas y retroexcavadoras para perfiles de zapatas y contratrabes de cimentación profunda.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                        <h3>Maquinaria Ligera</h3>
+                        <p>Revolvedoras de un saco (8 HP) y vibradores de inmersión a gasolina para asegurar la homogeneidad del concreto estructural.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+                        <h3>Cimentación</h3>
+                        <p>Cuantificación de <strong>11.40 m³</strong> de concreto estructural f'c = 250 kg/cm² vertidos en la zapata corrida perimetral y su contratrabe de desplante.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="p3-superestructura" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Fase 03 de Obra</span>
+                    <h2 class="section-title">Práctica 3: Sistemas de Superestructura</h2>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Estructura Elevada de Dos Niveles</h3>
+                        <p>Montaje industrializado de columnas fijas, trabes de carga de sección rectangular y sistemas de entrepiso/azotea.</p>
+                        <br>
+                        <ul>
+                            <li><strong>Columnas:</strong> 12 piezas (7.2 m³ totales)</li>
+                            <li><strong>Trabes de Carga:</strong> Secciones de acoplamiento rápido (9.6 m³ totales)</li>
+                            <li><strong>Losas Macizas/Vigueta:</strong> 2 niveles de 100 m² (20.0 m³ totales)</li>
+                        </ul>
+                        <br>
+                        <p><strong>Volumen Total de Superestructura:</strong> 36.80 m³ de concreto colado de alta resistencia.</p>
+                    </div>
+                    <div>
+                        <h3>Equipo de Elevación Crítico</h3>
+                        <p>Para el izaje seguro de las trabes prefabricadas hacia el segundo nivel se determinó el uso de una grúa hidráulica telescópica móvil Grove de 20 toneladas métricas de capacidad, optimizando el tiempo de ejecución a solo un par de jornadas de trabajo mecánico.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analisis-costos" class="content-section">
+                <div class="section-header">
+                    <span class="section-tag">Ingeniería Económica</span>
+                    <h2 class="section-title">Análisis de Costos Horarios</h2>
+                </div>
+                <p>Estudio analítico de cargos fijos, consumos y salarios de operación real basados en las tarjetas de costos horarios activas de la empresa:</p>
+                
+                <div class="grid-2">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Equipo Analizado</th>
+                                    <th>Cargos Fijos</th>
+                                    <th>Consumos / Operación</th>
+                                    <th>Costo Activa / Hr</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Grúa Hidráulica Grove 20T</td>
+                                    <td>$245.50</td>
+                                    <td>$903.35</td>
+                                    <td><strong>$1,148.85</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Camión Mercedes Benz (Volteo)</td>
+                                    <td>$171.60</td>
+                                    <td>$492.04</td>
+                                    <td><strong>$663.64</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Retroexcavadora CAT</td>
+                                    <td>$152.30</td>
+                                    <td>$458.88</td>
+                                    <td><strong>$611.18</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Revolvedora Joper 1 Saco</td>
+                                    <td>$17.42</td>
+                                    <td>$124.28</td>
+                                    <td><strong>$141.70</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>Comparativa Gráfica de Costos Activa</h3>
+                        <div class="chart-wrapper">
+                            <div class="chart-row">
+                                <div class="chart-label"><span>Grúa Grove 20T</span><span>$1,148.85</span></div>
+                                <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 100%;"></div></div>
+                            </div>
+                            <div class="chart-row">
+                                <div class="chart-label"><span>Camión de Volteo MB</span><span>$663.64</span></div>
+                                <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 58%;"></div></div>
+                            </div>
+                            <div class="chart-row">
+                                <div class="chart-label"><span>Retroexcavadora CAT</span><span>$611.18</span></div>
+                                <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 53%;"></div></div>
+                            </div>
+                            <div class="chart-row">
+                                <div class="chart-label"><span>Revolvedora Joper</span><span>$141.70</span></div>
+                                <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 12%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const sections = document.querySelectorAll('.content-section');
+        const navLinks = document.querySelectorAll('.menu-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
